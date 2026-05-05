@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farhan Hawari - Portofolio Neo-Brutalisme</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="icon" type="image/xicon" href="Saya.png">
+
+    <!-- Custom CSS for Animations -->
+    <style>
+        /* Custom Font (Optional but recommended for Brutalism) */
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&display=swap');
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #F4F4F0;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background-color: #FFBE0B;
+            color: black;
+        }
+
+        /* Marquee Animation */
+        .marquee-content {
+            display: flex;
+            animation: marquee 15s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-33.33%); }
+        }
+
+        /* Scroll Animations (Replicating Framer Motion whileInView) */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .is-visible {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        /* Immersive Zoom Hero Animation */
+        .hero-zoom-in {
+            animation: zoomIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes zoomIn {
+            0% { transform: scale(1.2); opacity: 0; filter: blur(10px); }
+            100% { transform: scale(1); opacity: 1; filter: blur(0px); }
+        }
+
+        /* Spin Animation for Footer Decoration */
+        .spin-slow {
+            animation: spin 20s linear infinite;
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Custom Cursor Base */
+        #custom-cursor {
+            pointer-events: none;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Webkit Text Stroke */
+        .text-stroke-black {
+            -webkit-text-stroke: 2px black;
+        }
+
+        /* Transition Delay Classes */
+        .delay-0 { transition-delay: 0s; }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+    </style>
+</head>
+<body class="text-black selection:bg-[#FFBE0B] selection:text-black">
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" class="fixed top-0 left-0 w-8 h-8 rounded-full border-[3px] border-black z-[100] mix-blend-difference hidden md:flex items-center justify-center bg-white transform -translate-x-1/2 -translate-y-1/2">
+        <div class="w-1 h-1 bg-black rounded-full"></div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div id="progress-bar" class="fixed top-0 left-0 h-2 bg-[#FF006E] origin-left z-50 border-b-2 border-black w-full scale-x-0 transition-transform duration-100"></div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 w-full p-4 md:p-6 z-40 mix-blend-difference text-white">
+        <div class="flex justify-between items-center max-w-7xl mx-auto">
+            <div class="font-black text-xl tracking-tighter uppercase">FHH.</div>
+            <div class="hidden md:flex gap-6 font-bold text-sm tracking-widest uppercase">
+                <a href="#about" class="hover:line-through">Tentang</a>
+                <a href="#experience" class="hover:line-through">Pengalaman</a>
+                <a href="#skills" class="hover:line-through">Keahlian</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative h-[100svh] flex flex-col items-center justify-center overflow-hidden pt-20 px-4">
+        <!-- Parallax Backgrounds -->
+        <div id="parallax-bg-1" class="absolute -top-20 -left-20 w-64 h-64 bg-[#3A86FF] rounded-full blur-[100px] opacity-40 -z-10"></div>
+        <div id="parallax-bg-2" class="absolute -bottom-40 -right-20 w-96 h-96 bg-[#FF006E] rounded-full blur-[120px] opacity-30 -z-10"></div>
+
+        <!-- Hero Content -->
+        <div id="hero-content" class="text-center flex flex-col items-center z-10 hero-zoom-in">
+            <div class="relative mb-8 group perspective">
+                <div class="w-48 h-48 md:w-64 md:h-64 rounded-full border-[6px] border-black overflow-hidden shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] bg-white relative z-10 hover:scale-105 hover:-rotate-3 transition-transform duration-300">
+                    <img 
+                        src="Saya.png" 
+                        alt="Farhan Hawari Harahap" 
+                        class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                    />
+                </div>
+                <div class="absolute -bottom-4 -right-4 w-48 h-48 md:w-64 md:h-64 bg-[#06D6A0] rounded-full border-[6px] border-black -z-10"></div>
+            </div>
+
+            <h1 class="text-5xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter leading-[0.85] mix-blend-difference">
+                Farhan <br /> Hawari <br /> Harahap
+            </h1>
+            
+            <div class="mt-8 flex items-center gap-4">
+                <div class="px-6 py-2 bg-[#FFBE0B] border-[3px] border-black font-black text-xl md:text-2xl shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] uppercase -rotate-2">
+                    S.TP
+                </div>
+                <div class="px-6 py-2 bg-white border-[3px] border-black font-bold text-sm md:text-base shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] rotate-2">
+                    Profesional & Berpengalaman
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE TEXT -->
+    <div class="w-full py-4 bg-black text-white overflow-hidden border-y-[4px] border-black flex items-center">
+        <div class="marquee-content text-2xl md:text-4xl font-black uppercase tracking-widest whitespace-nowrap">
+            <!-- Repeated 3 times for smooth loop -->
+            <span class="mx-4">FUNDRAISING • LEADERSHIP • PROBLEM SOLVING • </span>
+            <span class="mx-4">FUNDRAISING • LEADERSHIP • PROBLEM SOLVING • </span>
+            <span class="mx-4">FUNDRAISING • LEADERSHIP • PROBLEM SOLVING • </span>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <div class="max-w-7xl mx-auto px-4 py-20 md:py-32 space-y-32">
+        
+        <!-- TENTANG SAYA & KONTAK -->
+        <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
+            <div class="lg:col-span-4 sticky top-24">
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-6">
+                    Tentang <br/> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FF006E] to-[#3A86FF] stroke-black text-stroke-black">Saya</span>
+                </h2>
+                
+                <div class="flex flex-col gap-4 mt-8">
+                    <!-- Contact Badges -->
+                    <div class="flex items-center gap-4 p-4 bg-white border-[3px] border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] cursor-pointer hover:translate-x-2 transition-transform">
+                        <div class="p-2 bg-[#FFBE0B] border-[2px] border-black group-hover:rotate-12 transition-transform">
+                            <i data-lucide="map-pin"></i>
+                        </div>
+                        <span class="font-bold text-lg md:text-xl truncate">Bogor, Indonesia</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 bg-white border-[3px] border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] cursor-pointer hover:translate-x-2 transition-transform">
+                        <div class="p-2 bg-[#06D6A0] border-[2px] border-black group-hover:rotate-12 transition-transform">
+                            <i data-lucide="mail"></i>
+                        </div>
+                        <span class="font-bold text-lg md:text-xl truncate">farhanhh16@gmail.com</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 bg-white border-[3px] border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] cursor-pointer hover:translate-x-2 transition-transform">
+                        <div class="p-2 bg-[#FF006E] border-[2px] border-black group-hover:rotate-12 transition-transform">
+                            <i data-lucide="instagram"></i>
+                        </div>
+                        <span class="font-bold text-lg md:text-xl truncate">@farhanhawari</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 bg-white border-[3px] border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] cursor-pointer hover:translate-x-2 transition-transform">
+                        <div class="p-2 bg-[#3A86FF] border-[2px] border-black group-hover:rotate-12 transition-transform">
+                            <i data-lucide="phone"></i>
+                        </div>
+                        <span class="font-bold text-lg md:text-xl truncate">+6285270112107</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-8">
+                <div class="fade-in-up bg-white border-[4px] border-black p-8 md:p-12 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-2 hover:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] transition-all duration-300">
+                    <div class="w-16 h-16 bg-[#FFBE0B] border-[3px] border-black rounded-full flex items-center justify-center mb-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-6">
+                        <i data-lucide="users" class="w-8 h-8"></i>
+                    </div>
+                    <p class="text-xl md:text-3xl font-medium leading-relaxed tracking-tight">
+                        Seorang profesional dengan pengalaman di bidang fundraising, kepemimpinan tim, dan quality control. Memiliki kemampuan komunikasi, negosiasi, serta adaptasi yang baik dalam berbagai situasi. Berpengalaman dalam penggalangan dana sosial dan kemanusiaan, serta manajemen operasional organisasi nirlaba. Mampu bekerja secara tim maupun individu dengan perhatian tinggi terhadap detail.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PENDIDIKAN & KEAHLIAN (Split View) -->
+        <section id="skills" class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            <!-- Kolom Kiri: Pendidikan & Penghargaan -->
+            <div class="space-y-12">
+                <div class="fade-in-up">
+                    <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-8 flex items-center gap-4">
+                        <i data-lucide="graduation-cap" class="w-10 h-10"></i> Pendidikan
+                    </h2>
+                    <div class="bg-[#3A86FF] border-[4px] border-black p-8 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] text-white relative overflow-hidden hover:scale-[1.02] transition-transform">
+                        <div class="absolute -right-10 -bottom-10 opacity-20 rotate-12 pointer-events-none">
+                            <i data-lucide="graduation-cap" class="w-64 h-64 text-black"></i>
+                        </div>
+                        <h3 class="text-3xl font-black uppercase mb-2 relative z-10">Universitas Sumatera Utara</h3>
+                        <p class="text-xl font-bold mb-4 bg-white text-black inline-block px-3 py-1 border-[2px] border-black relative z-10">
+                            S1 Ilmu & Teknologi Pangan
+                        </p>
+                        <div class="flex justify-between items-center font-bold text-lg border-t-4 border-black pt-4 mt-4 relative z-10">
+                            <span>2008 - 2013</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in-up">
+                    <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-8 flex items-center gap-4">
+                        <i data-lucide="award" class="w-10 h-10"></i> Penghargaan
+                    </h2>
+                    <div class="bg-white border-[4px] border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                        <ul class="space-y-4">
+                            <li class="flex gap-4 font-bold text-lg items-start">
+                                <div class="w-4 h-4 bg-[#FF006E] rounded-full border-[2px] border-black shrink-0 mt-1.5"></div>
+                                Best Team - Kompetisi Hibah & Inovasi (2011) - Universitas Sumatera Utara
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="fade-in-up">
+                    <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-8 flex items-center gap-4">
+                        <i data-lucide="users" class="w-10 h-10"></i> Organisasi
+                    </h2>
+                    <div class="bg-white border-[4px] border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                        <ul class="space-y-4">
+                            <li class="flex gap-4 font-bold text-lg items-start">
+                                <div class="w-4 h-4 bg-[#06D6A0] border-[2px] border-black shrink-0 mt-1.5"></div>
+                                Ikatan Mahasiswa Ilmu dan Teknologi Pangan (IMITP) 2012
+                            </li>
+                            <li class="flex gap-4 font-bold text-lg items-start">
+                                <div class="w-4 h-4 bg-[#06D6A0] border-[2px] border-black shrink-0 mt-1.5"></div>
+                                Panitia Seminar Civitas Akademik II - Universitas Sumatera Utara 2011 - 2012
+                            </li>
+                            <li class="flex gap-4 font-bold text-lg items-start">
+                                <div class="w-4 h-4 bg-[#06D6A0] border-[2px] border-black shrink-0 mt-1.5"></div>
+                                Panitia Pangan Aman untuk Indonesia Sehat 2010
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Keahlian -->
+            <div class="fade-in-up">
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-8 flex items-center gap-4">
+                    <i data-lucide="code" class="w-10 h-10"></i> Keahlian
+                </h2>
+                <div class="space-y-8">
+                    <!-- Soft Skills -->
+                    <div class="bg-white border-[4px] border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transition-all duration-300">
+                        <div class="inline-block px-4 py-2 bg-black text-white font-black uppercase tracking-widest border-[2px] border-black mb-6 -rotate-1 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.3)]">
+                            Soft Skills
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="px-4 py-2 border-[2px] border-black font-bold text-sm md:text-base cursor-default bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all">Leadership</div>
+                            <div class="px-4 py-2 border-[2px] border-black font-bold text-sm md:text-base cursor-default bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all">Komunikasi Publik</div>
+                            <div class="px-4 py-2 border-[2px] border-black font-bold text-sm md:text-base cursor-default bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all">Manajemen Operasional</div>
+                            <div class="px-4 py-2 border-[2px] border-black font-bold text-sm md:text-base cursor-default bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all">Analisis Data & Laporan</div>
+                        </div>
+                    </div>
+
+                    <!-- Hard Skills -->
+                    <div class="bg-white border-[4px] border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transition-all duration-300">
+                        <div class="inline-block px-4 py-2 bg-black text-white font-black uppercase tracking-widest border-[2px] border-black mb-6 -rotate-1 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.3)]">
+                            Hard Skills
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="px-4 py-2 border-[2px] border-black font-bold text-sm md:text-base cursor-default bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all">Kepemimpinan & Manajemen Tim</div>
+                            <div class="px-4 py-2 border-[2px] border-black font-bold text-sm md:text-base cursor-default bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all">Problem Solving</div>
+                            <div class="px-4 py-2 border-[2px] border-black font-bold text-sm md:text-base cursor-default bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all">Adaptasi & Fleksibilitas</div>
+                            <div class="px-4 py-2 border-[2px] border-black font-bold text-sm md:text-base cursor-default bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all">Komunikasi & Negosiasi</div>
+                            <div class="px-4 py-2 border-[2px] border-black font-bold text-sm md:text-base cursor-default bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all">Kerja Sama Tim</div>
+                            <div class="px-4 py-2 border-[2px] border-black font-bold text-sm md:text-base cursor-default bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all">Ketelitian & Detail-Oriented</div>
+                        </div>
+                    </div>
+
+                    <!-- Software -->
+                    <div class="bg-white border-[4px] border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transition-all duration-300">
+                        <div class="inline-block px-4 py-2 bg-black text-white font-black uppercase tracking-widest border-[2px] border-black mb-6 -rotate-1 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.3)]">
+                            Software
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="px-4 py-2 border-[2px] border-black font-bold text-sm md:text-base cursor-default bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all">Microsoft Word</div>
+                            <div class="px-4 py-2 border-[2px] border-black font-bold text-sm md:text-base cursor-default bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all">Microsoft Power Point</div>
+                            <div class="px-4 py-2 border-[2px] border-black font-bold text-sm md:text-base cursor-default bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all">Microsoft Excel</div>
+                            <div class="px-4 py-2 border-[2px] border-black font-bold text-sm md:text-base cursor-default bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all">Canva</div>
+                            <div class="px-4 py-2 border-[2px] border-black font-bold text-sm md:text-base cursor-default bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all">Capcut</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- AI TOOLS & RESOURCES SECTION -->
+        <section class="space-y-12">
+            <div class="flex items-center gap-4 mb-16">
+                <h2 class="text-5xl md:text-7xl font-black uppercase tracking-tighter">AI Tools & Webinar</h2>
+                <div class="h-[4px] bg-black flex-grow hidden md:block mt-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Gemini Card -->
+                <div class="fade-in-up bg-[#FF006E] border-[4px] border-black p-8 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden group hover:-translate-y-2 hover:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] transition-all duration-300">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-white opacity-10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-white border-[3px] border-black rounded-lg flex items-center justify-center mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                            <i data-lucide="sparkles" class="w-8 h-8 text-[#FF006E]"></i>
+                        </div>
+                        <h3 class="text-3xl font-black uppercase tracking-tight mb-3 text-white">Gemini</h3>
+                        <p class="text-white font-bold mb-6 leading-relaxed text-lg">
+                            AI Assistant terdepan untuk membantu brainstorming, analisis, dan pemecahan masalah kompleks dengan akurasi tinggi.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-white text-[#FF006E] font-bold text-sm border-[2px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">AI Assistant</span>
+                            <span class="px-3 py-1 bg-white text-[#FF006E] font-bold text-sm border-[2px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">Coding</span>
+                        </div>
+                        <a href="#" class="inline-block px-6 py-3 bg-white text-[#FF006E] font-black border-[3px] border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all uppercase tracking-wider">
+                            Pelajari
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Canvas Card -->
+                <div class="fade-in-up bg-[#3A86FF] border-[4px] border-black p-8 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden group hover:-translate-y-2 hover:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] transition-all duration-300">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-white opacity-10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-white border-[3px] border-black rounded-lg flex items-center justify-center mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                            <i data-lucide="palette" class="w-8 h-8 text-[#3A86FF]"></i>
+                        </div>
+                        <h3 class="text-3xl font-black uppercase tracking-tight mb-3 text-white">Canvas</h3>
+                        <p class="text-white font-bold mb-6 leading-relaxed text-lg">
+                            Platform desain kolaboratif untuk membuat visual stunning dengan dukungan AI generatif dan template profesional.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-white text-[#3A86FF] font-bold text-sm border-[2px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">Design</span>
+                            <span class="px-3 py-1 bg-white text-[#3A86FF] font-bold text-sm border-[2px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">Kolaborasi</span>
+                        </div>
+                        <a href="#" class="inline-block px-6 py-3 bg-white text-[#3A86FF] font-black border-[3px] border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all uppercase tracking-wider">
+                            Pelajari
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Gamma Card -->
+                <div class="fade-in-up bg-[#06D6A0] border-[4px] border-black p-8 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden group hover:-translate-y-2 hover:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] transition-all duration-300">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-black opacity-10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-black border-[3px] border-black rounded-lg flex items-center justify-center mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                            <i data-lucide="zap" class="w-8 h-8 text-[#06D6A0]"></i>
+                        </div>
+                        <h3 class="text-3xl font-black uppercase tracking-tight mb-3 text-black">Gamma</h3>
+                        <p class="text-black font-bold mb-6 leading-relaxed text-lg">
+                            Pembuat presentasi berbasis AI yang mengubah teks menjadi slide berkualitas tinggi dalam hitungan detik.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-black text-[#06D6A0] font-bold text-sm border-[2px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">Presentasi</span>
+                            <span class="px-3 py-1 bg-black text-[#06D6A0] font-bold text-sm border-[2px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">AI Powered</span>
+                        </div>
+                        <a href="#" class="inline-block px-6 py-3 bg-black text-[#06D6A0] font-black border-[3px] border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all uppercase tracking-wider">
+                            Pelajari
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-white py-20 px-4 border-t-[8px] border-[#FFBE0B] relative overflow-hidden">
+        <!-- Dekorasi Animasi -->
+        <div class="absolute -right-20 -top-20 opacity-20 pointer-events-none spin-slow">
+            <svg width="400" height="400" viewBox="0 0 100 100">
+                <path d="M50 0 L50 100 M0 50 L100 50 M15 15 L85 85 M15 85 L85 15" stroke="white" stroke-width="2" fill="none" />
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto text-center relative z-10">
+            <h2 class="text-6xl md:text-9xl font-black uppercase tracking-tighter mb-12 hover:scale-105 transition-transform duration-300 cursor-default">
+                Mari <span class="text-[#FFBE0B]">Bekerja</span><br/>Bersama.
+            </h2>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="mailto:farhanhh16@gmail.com" class="px-8 py-4 bg-white text-black border-[4px] border-white font-black text-xl md:text-3xl uppercase tracking-wider hover:bg-[#FFBE0B] hover:-translate-y-2 hover:shadow-[8px_8px_0px_0px_rgba(255,190,11,1)] transition-all duration-300">
+                    Kirim Email
+                </a>
+                <a href="https://wa.me/6285270112107" target="_blank" rel="noopener noreferrer" class="px-8 py-4 bg-[#06D6A0] text-black border-[4px] border-[#06D6A0] font-black text-xl md:text-3xl uppercase tracking-wider hover:bg-white hover:-translate-y-2 hover:shadow-[8px_8px_0px_0px_rgba(255,255,255,1)] transition-all duration-300">
+                    WhatsApp
+                </a>
+            </div>
+            <div class="mt-20 pt-10 border-t-2 border-white/20 text-white/50 font-bold tracking-widest uppercase">
+                © <span id="year"></span> Farhan Hawari Harahap. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // 1. Initialize Icons
+        lucide.createIcons();
+
+        // 2. Dynamic Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 3. Custom Cursor Follow Logic
+        const cursor = document.getElementById('custom-cursor');
+        let mouseX = 0;
+        let mouseY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            // Update posisi menggunakan CSS transform
+            cursor.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+        });
+
+        // 4. Scroll Logic (Progress Bar, Parallax, Hero Fade)
+        const progressBar = document.getElementById('progress-bar');
+        const parallaxBg1 = document.getElementById('parallax-bg-1');
+        const parallaxBg2 = document.getElementById('parallax-bg-2');
+        const heroContent = document.getElementById('hero-content');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            
+            // Progress Bar Scale
+            const scrollProgress = scrollTop / scrollHeight;
+            progressBar.style.transform = `scaleX(${scrollProgress})`;
+
+            // Parallax Effects
+            parallaxBg1.style.transform = `translateY(${scrollTop * 0.4}px)`;
+            parallaxBg2.style.transform = `translateY(${scrollTop * -0.4}px)`;
+
+            // Hero Fade & Scale on Scroll Down
+            // Limit the effect within the first 500px of scroll
+            const heroFadeProgress = Math.min(scrollTop / 500, 1);
+            heroContent.style.opacity = 1 - heroFadeProgress;
+            heroContent.style.transform = `scale(${1 - (heroFadeProgress * 0.1)})`;
+        });
+
+        // 5. Intersection Observer for Scroll Animations (Replicating framer-motion whileInView)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -100px 0px', // Animasi terjadi saat elemen masuk sedikit ke dalam layar
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target); // Hanya animasi sekali (seperti once: true di framer motion)
+                }
+            });
+        }, observerOptions);
+
+        // Pasang observer ke elemen-elemen yang butuh dianimasikan
+        document.querySelectorAll('.fade-in-up, .fade-in-left').forEach((el) => {
+            observer.observe(el);
+        });
+
+    </script>
+</body>
+</html>
